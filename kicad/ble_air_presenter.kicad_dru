@@ -1,0 +1,126 @@
+(version 1)
+# Fab minimums live in Board Setup > Constraints (JLCPCB standard + margin). These rules add intent.
+
+# --- power: never thinner than 0.3 mm, except a short neck-down into fine-pitch pads
+(rule "power_min_width"
+  (condition "A.NetClass == 'Power'")
+  (constraint track_width (min 0.3mm) (opt 0.5mm)))
+(rule "power_neckdown_at_fine_pads"
+  (condition "A.NetClass == 'Power' && A.intersectsCourtyard('U*')")
+  (constraint track_width (min 0.2mm)))
+
+# --- high voltage (> 30 V): 0.6 mm on outer layers (IPC-2221B B2, 51-100 V), 0.3 mm inner
+(rule "hv_clearance_outer"
+  (layer outer)
+  (condition "A.NetClass == 'HV' && B.NetClass != 'HV'")
+  (constraint clearance (min 0.6mm)))
+(rule "hv_clearance_inner"
+  (layer inner)
+  (condition "A.NetClass == 'HV' && B.NetClass != 'HV'")
+  (constraint clearance (min 0.3mm)))
+
+
+# --- mechanical: copper keeps away from NPTH (screw heads, bosses)
+(rule "npth_to_copper"
+  (condition "A.Pad_Type == 'NPTH, mechanical'")
+  (constraint hole_clearance (min 0.4mm)))
+
+# --- fine-pitch: allow 0.127 mm only inside courtyards of ICs (neck-down for QFN/BGA escape)
+(rule "fanout_width"
+  (condition "A.Type == 'Track' && A.intersectsCourtyard('U*')")
+  (constraint track_width (min 0.127mm)))
+
+# --- 4-layer stack S / GND / GND(+power islands) / S: In1 is the unbroken reference plane
+(rule "in1_gnd_plane_no_tracks"
+  (layer "In1.Cu")
+  (constraint disallow track))
+
+# Controlled nets stay on the outer layers over the In1 GND plane (In2 has power islands: no reference).
+(rule "hs_outer_only"
+  (layer inner)
+  (condition "A.NetClass == 'RF50' || A.NetClass == 'DIFF90'")
+  (constraint disallow track))
+
+# RF50: CPWG 0.155 mm, gap 0.3 mm to the GND pour = 50.1 ohm (as plain microstrip 50.5 ohm)
+(rule "rf50_geometry"
+  (layer outer)
+  (condition "A.NetClass == 'RF50'")
+  (constraint track_width (min 0.135mm) (opt 0.155mm) (max 0.175mm)))
+(rule "rf50_no_vias"
+  (condition "A.NetClass == 'RF50'")
+  (constraint via_count (max 0)))
+(rule "rf50_keep_signals_away"
+  (condition "A.NetClass == 'RF50' && B.NetClass != 'RF50' && B.NetName != 'GND'")
+  (constraint clearance (min 0.5mm)))
+
+# DIFF90: 0.135 / 0.127 mm on F.Cu/B.Cu = 89.4 ohm differential, 5.65 ps/mm
+(rule "diff90_geometry"
+  (layer outer)
+  (condition "A.NetClass == 'DIFF90'")
+  (constraint track_width (min 0.12mm) (opt 0.135mm) (max 0.15mm))
+  (constraint diff_pair_gap (min 0.11mm) (opt 0.127mm) (max 0.14mm)))
+(rule "diff90_skew"
+  (condition "A.NetClass == 'DIFF90'")
+  (constraint skew (max 0.15mm) (within_diff_pairs)))
+(rule "diff90_uncoupled"
+  (condition "A.NetClass == 'DIFF90'")
+  (constraint diff_pair_uncoupled (max 3mm)))
+(rule "diff90_via_budget"
+  (condition "A.NetClass == 'DIFF90'")
+  (constraint via_count (max 2)))
+(rule "diff90_spacing"
+  (condition "A.NetClass == 'DIFF90' && !AB.isCoupledDiffPair() && B.NetName != 'GND'")
+  (constraint clearance (min 0.3mm)))
+
+
+
+# Escape from fine-pitch / BGA packages: the pair may neck down inside the IC courtyard only (keep it < 1-2 mm)
+(rule "hs_fanout_neckdown"
+  (condition "(A.NetClass == 'DIFF90') && A.intersectsCourtyard('U*')")
+  (constraint track_width (min 0.09mm))
+  (constraint diff_pair_gap (min 0.09mm)))
+
+# --- this board
+# aQFN73 escape (decision 2): 0.5 mm pitch staggered lands, 0.275 mm copper. Inside the nRF52840 courtyard tracks
+# neck down to 0.1 mm at 0.1 mm clearance (JLC 4-layer minimum 0.09 / 0.09) to pass between two lands.
+(rule "aqfn_escape_width"
+  (condition "A.Type == 'Track' && A.intersectsCourtyard('U1')")
+  (constraint track_width (min 0.1mm)))
+(rule "aqfn_escape_clearance"
+  (condition "A.intersectsCourtyard('U1') && B.intersectsCourtyard('U1') && A.NetClass != 'RF50' && B.NetClass != 'RF50'")
+  (constraint clearance (min 0.1mm)))
+# 0.4 mm-pitch DSBGA / WLP lands (charger, magnetometer): 0.17 mm between lands, tracks only enter on-axis
+(rule "wlp_land_to_land"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && (A.intersectsCourtyard('U2') || A.intersectsCourtyard('U4'))")
+  (constraint clearance (min 0.15mm)))
+# the RF match (C18 / L5 / C19 / L6) sits on the ANT ball next to DEC3 / XC1 and the LED / SWD lands: 0.2 mm to
+# non-GND copper near the nRF; GND keeps the 0.3 mm CPWG gap
+(rule "rf50_at_nrf"
+  (condition "A.NetClass == 'RF50' && B.Type != 'Zone' && B.NetName != 'GND' && (A.intersectsCourtyard('U1') || A.intersectsCourtyard('C18') || A.intersectsCourtyard('C5'))")
+  (constraint clearance (min 0.2mm)))
+# the ANT land (H23) itself sits 0.3 mm from VSS_PA (F23) and 0.29 mm from the exposed pad: the RF escape on its
+# 0.1 mm neck keeps the aQFN clearance to GND inside the nRF courtyard
+(rule "rf50_escape_to_gnd"
+  (condition "A.NetClass == 'RF50' && A.intersectsCourtyard('U1') && B.NetName == 'GND' && B.Type != 'Zone'")
+  (constraint clearance (min 0.1mm)))
+# USB escape from the 0.5 mm aQFN lands (D- AD4, D+ AD6): the pair couples only after 0.7 mm
+(rule "diff90_escape_gap"
+  (condition "A.NetClass == 'DIFF90' && (A.intersectsCourtyard('U1') || A.intersectsCourtyard('J1'))")
+  (constraint diff_pair_gap (min 0.09mm) (max 0.5mm)))
+# USB-C receptacle: 0.5 mm pitch lands, CC / SBU next to D+ / D- (pad to pad 0.2 mm by the land pattern)
+(rule "diff90_at_connector"
+  (condition "A.NetClass == 'DIFF90' && A.intersectsCourtyard('J1') && !AB.isCoupledDiffPair()")
+  (constraint clearance (min 0.15mm)))
+# the nRF52840 USB is full speed only (12 Mbit/s, 83 ns bit time): the D- jumper vias and the D+ join stub at the
+# receptacle make ~1.5 mm (8 ps) of length mismatch, irrelevant at FS; the template keeps 0.15 mm for USB-HS designs
+(rule "diff90_skew_full_speed"
+  (condition "A.NetClass == 'DIFF90'")
+  (constraint skew (max 2mm) (within_diff_pairs))
+  (constraint diff_pair_uncoupled (max 8mm)))
+# charger DSBGA-8 (0.4 mm pitch, 0.23 mm lands): power and signal escapes between the balls inside its courtyard
+(rule "dsbga_escape_clearance"
+  (condition "A.intersectsCourtyard('U2') && B.intersectsCourtyard('U2') && A.Type != 'Zone' && B.Type != 'Zone'")
+  (constraint clearance (min 0.12mm)))
+(rule "rf50_neck_at_nrf"
+  (condition "A.NetClass == 'RF50' && A.intersectsCourtyard('U1')")
+  (constraint track_width (min 0.1mm)))

@@ -1,0 +1,170 @@
+(footprint "Motor_Pads_2x1.2x1.6mm"
+	(version 20260206)
+	(generator "zeroerrata")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Two hand-solder pads 1.2 x 1.6 mm at 2.5 mm for the leads of a coin ERM motor (1 = +, 2 = -), no paste")
+	(tags "motor ERM vibration pads")
+	(property "Reference" "REF**"
+		(at 0 -1.6 0)
+		(layer "F.SilkS")
+		(uuid "70ad4eac-b85f-4b66-bb5c-4da51114a879")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Motor_Pads_2x1.2x1.6mm"
+		(at 0 1.6 0)
+		(layer "F.Fab")
+		(uuid "fd3be986-9429-4dfb-ad7c-2905abe44c80")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a448c3ad-2581-441f-874b-519c0e2e96f3")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "914d7b45-b04e-4533-8018-1e25780fc144")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd roundrect
+		(at -1.25 0)
+		(size 1.2 1.6)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "725c2169-002d-4be4-8d57-a5ab07f6d2e6")
+	)
+	(pad "2" smd roundrect
+		(at 1.25 0)
+		(size 1.2 1.6)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "6c8f0621-1632-47dc-b9a5-a72faf9f5806")
+	)
+	(fp_line
+		(start -2.1 -1.05)
+		(end 2.1 -1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "82915888-3430-442d-9086-621466bbcb4d")
+	)
+	(fp_line
+		(start 2.1 -1.05)
+		(end 2.1 1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "5cdd293e-1fa9-4ce4-a68a-3df30590f545")
+	)
+	(fp_line
+		(start 2.1 1.05)
+		(end -2.1 1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9063475d-ea8c-49ff-a649-f6cc2a1ecec4")
+	)
+	(fp_line
+		(start -2.1 1.05)
+		(end -2.1 -1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "602740d3-e5eb-4681-b23b-d742686a96f5")
+	)
+	(fp_line
+		(start -2.35 -0.25)
+		(end -2.35 0.25)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "558add75-b207-462d-9546-280312aca06b")
+	)
+	(fp_line
+		(start -2.6 0)
+		(end -2.1 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b30a0b03-6f73-4f40-aceb-741e9df908aa")
+	)
+	(fp_line
+		(start -1.9 -0.85)
+		(end 1.9 -0.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ed52e24f-764a-40a8-be0c-8cff9a63375a")
+	)
+	(fp_line
+		(start 1.9 -0.85)
+		(end 1.9 0.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "cee29ec8-f625-414a-b894-14c83e7ba44d")
+	)
+	(fp_line
+		(start 1.9 0.85)
+		(end -1.9 0.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "296a53bc-a528-4be6-947a-ac1ddd83925f")
+	)
+	(fp_line
+		(start -1.9 0.85)
+		(end -1.9 -0.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "98cdb1ae-4f3d-4cc2-8994-d533998d58d7")
+	)
+	(embedded_fonts no)
+)
