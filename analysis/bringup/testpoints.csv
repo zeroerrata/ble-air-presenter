@@ -1,0 +1,48 @@
+net,class,target,kind,side,x_mm,y_mm,size_mm
++3V0,power / ground,J3.1,connector pad,B,168.73,115.765,0.787
+/VBAT,power / ground,J2.1,component pad,B,110.5,109.0,0.6
+/VBUS,power / ground,J1.A4,component pad,F,107.695,107.05,0.6
+/VBUS_NRF,power / ground,C9.1,component pad,F,158.75,114.125,0.425
+/VSYS,power / ground,C2.1,component pad,F,113.0,101.2,0.425
+GND,power / ground,J1.SH,through-hole pad,F,106.78,105.18,1.0
+/SWDCLK,critical,J3.4,connector pad,B,170.0,117.035,0.787
+/SWDIO,critical,J3.2,connector pad,B,168.73,117.035,0.787
+/USB_D+,critical,J1.A6,component pad,F,107.695,109.25,0.3
+/USB_D-,critical,J1.A7,component pad,F,107.695,109.75,0.3
+Net-(U1-DECUSB),critical,C8.2,component pad,B,160.775,113.6,0.425
+/BTN_CLICK,signal,SW4.1,component pad,F,125.275,109.5,0.8
+/BTN_MODE,signal,SW5.1,component pad,F,117.775,109.5,0.8
+/BTN_NEXT,signal,SW1.1,component pad,F,132.775,114.5,0.8
+/BTN_PREV,signal,SW2.1,component pad,F,132.775,104.5,0.8
+/BTN_PTR,signal,SW3.1,component pad,F,140.275,109.5,0.8
+/DCC,signal,L2.1,component pad,F,156.062,104.4,0.5
+/I2C_SCL,signal,R5.2,component pad,F,176.2,111.89,0.255
+/I2C_SDA,signal,R6.2,component pad,F,177.2,110.89,0.255
+/LED_B,signal,Q3.1,component pad,B,175.355,104.3,0.4
+/LED_G,signal,Q2.1,component pad,B,172.255,104.3,0.4
+/LED_R,signal,Q1.1,component pad,B,168.755,104.3,0.4
+/MOTOR,signal,Q4.1,component pad,B,107.245,101.5,0.4
+/RF_ANT,signal,L7.1,component pad,F,174.085,108.25,0.28
+/RF_M1,signal,L5.1,component pad,F,168.485,108.25,0.28
+/RF_M2,signal,L7.2,component pad,F,173.115,108.25,0.28
+/SWO,signal,J3.6,connector pad,B,171.27,117.035,0.787
+Net-(D4-BK),signal,R10.1,component pad,F,175.19,101.25,0.255
+Net-(D4-GK),signal,R9.1,component pad,F,171.81,101.25,0.255
+Net-(D4-RK),signal,R8.1,component pad,F,171.81,102.35,0.255
+Net-(D5-A),signal,Q4.3,component pad,B,105.955,102.0,0.4
+Net-(J1-CC1),signal,J1.A5,component pad,F,107.695,108.25,0.3
+Net-(J1-CC2),signal,J1.B5,component pad,F,107.695,111.25,0.3
+Net-(L2-Pad2),signal,L2.2,component pad,F,153.938,104.4,0.5
+Net-(Q1-C),signal,Q1.3,component pad,B,170.045,103.8,0.4
+Net-(Q2-C),signal,Q2.3,component pad,B,173.545,103.8,0.4
+Net-(Q3-C),signal,Q3.3,component pad,B,176.645,103.8,0.4
+Net-(U1-ANT),signal,L5.2,component pad,F,167.515,108.25,0.28
+Net-(U1-DCCH),signal,L4.1,component pad,F,156.463,114.2,0.5
+Net-(U1-DEC1),signal,C4.1,component pad,F,157.78,107.05,0.26
+Net-(U1-DEC3),signal,C5.1,component pad,F,166.42,107.15,0.26
+Net-(U1-DEC4),signal,L3.2,component pad,F,154.905,102.9,0.28
+Net-(U1-XC1),signal,C17.2,component pad,F,169.47,104.1,0.26
+Net-(U1-XC2),signal,C16.2,component pad,F,165.43,102.7,0.26
+Net-(U1-XL1{slash}P0.00),signal,C23.1,component pad,F,155.85,106.88,0.26
+Net-(U1-XL2{slash}P0.01),signal,C22.1,component pad,F,151.85,106.88,0.26
+Net-(U2-TS{slash}MR),signal,TH1.1,component pad,F,114.74,104.3,0.255

@@ -10,7 +10,7 @@
 <p align="center"><b>A slim Bluetooth LE presentation remote and air mouse: nRF52840, motion sensing, haptics, USB-C charging.</b></p>
 
 <p align="center">
-  <img alt="rev 2" src="https://img.shields.io/badge/release-rev%202-1f6feb">
+  <img alt="rev 3" src="https://img.shields.io/badge/release-rev%203-1f6feb">
   <img alt="KiCad 10" src="https://img.shields.io/badge/KiCad-10-314cb6">
   <img alt="CERN-OHL-P-2.0" src="https://img.shields.io/badge/licence-CERN--OHL--P--2.0-2ea44f">
   <img alt="4 layers" src="https://img.shields.io/badge/layers-4-555">
@@ -39,8 +39,8 @@ The board is a slim 84 x 19 mm stick with parts on both sides: the nRF52840 radi
 |---|---|
 | Board | 84.0 x 19.0 mm, 4 copper layers, 1.6 mm |
 | Finish | ENIG |
-| Parts | 67 |
-| Release | rev 2, 2026-11-20 |
+| Parts | 74 |
+| Release | rev 3, 2026-11-27 |
 | Radio | Bluetooth LE 5 (nRF52840), printed PCB antenna |
 | USB | USB-C, HID device and charging |
 | Battery | single-cell LiPo, about 300 mAh (402040), with protection |
@@ -59,7 +59,7 @@ Predictions from the design data: a power budget per operating mode, a steady-st
 | Ship mode (storage) | 6.2 uA | 573 days |
 
 - Charging at 150 mA: 0.46 W, board maximum 51.5 C at 25 C still air; charger junction 61 C.
-- Printed antenna: radiation efficiency 54 % at 2.44 GHz. As built, with the matching network fitted as 0 ohm links, the match in the BLE band is poor (S11 about -2 to -4 dB); the best two-part tuning from standard values reaches about -8.8 dB. Tune the pi network on the first boards with a VNA.
+- Printed antenna (rev 3): trimmed after a full-wave simulation and matched with L7 2.2 nH + C20 1.0 pF; simulated S11 about -9.6 dB at worst over 2.402-2.48 GHz on two mesh densities (about -8 dB at the part tolerances). The simulated radiation efficiency, 41-46 %, is not validated. Tune the matching network on the first boards with a VNA.
 
 ## Renders
 
@@ -75,7 +75,7 @@ Predictions from the design data: a power budget per operating mode, a steady-st
 | [`docs/`](docs) | [schematic.pdf](docs/schematic.pdf), [board_layers.pdf](docs/board_layers.pdf) |
 | [`fabrication/`](fabrication) | Gerber and drill files (zip), bill of materials, pick-and-place |
 | [`images/`](images) | renders and copper layer pictures |
-| [`analysis/`](analysis) | simulation and analysis results: ems, esd, power, retpath, sparam, spice, thermal |
+| [`analysis/`](analysis) | simulation and analysis results: bringup, dfm, ems, esd, eye, hotplug, power, retpath, sparam, spice, thermal |
 
 ## Verification
 
@@ -94,13 +94,14 @@ Predictions from the design data: a power budget per operating mode, a steady-st
 
 Found by the design review of this release; boards built from these files carry them:
 
-- USB hot plug: the simulated VBUS overshoot reaches about 7.8 V at the nRF52840 VBUS pin (absolute maximum 5.8 V) for the first ring period when a live cable is plugged in. No rework is known for built boards; a later revision adds a 47 ohm series resistor into that pin.
-- Antenna match: see the performance section; the matching network needs bench tuning.
-- Reflow balance: twelve small parts on the ground pour (e.g. C11, C19, R1, R3) heat unevenly and may tombstone. Use a reflow profile with a 60-90 s soak at 150-180 C and inspect them.
+- USB hot plug (rev 1-2 boards): the simulated VBUS overshoot reaches about 7.8 V at the nRF52840 VBUS pin (absolute maximum 5.8 V) when a live cable is plugged in. Rev 3 adds a 4.7 ohm series resistor into that pin (simulated peak 5.2 V).
+- Antenna match: marginal in simulation (about -9.6 dB at worst in the band); the matching network needs bench tuning with a VNA.
+- Reflow balance: rev 3 connects 22 small ground pads through thermal reliefs; the two RF match capacitors C19 / C20 keep solid ground pads (a relief would add inductance) and may tombstone. Use a reflow profile with a 60-90 s soak at 150-180 C and inspect them.
+- Battery (rev 3 adds an NTC on the charger's TS input): the board has no fuse or PTC and no reverse-insertion protection for the cell; use a cell with its own protection circuit and the certificates your market needs (IEC 62133-2, UN 38.3).
 
 ## Notes
 
-- The renders show the ZeroErrata house look (black solder mask); the released fabrication package specifies the fab's standard green mask. Choose the mask colour when you order.
+- The renders show the ZeroErrata house look; from rev 3 the fabrication package specifies it too: matte black solder mask, white silkscreen, ENIG.
 - The firmware is not part of this repository.
 
 ## Licence

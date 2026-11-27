@@ -3,7 +3,7 @@
 	(generator "zeroerrata")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "TI AN043 / SWRA117D 2.4 GHz inverted-F PCB antenna; short pad 2 as a 0.6 / 0.3 mm round pad (0.15 mm ring)")
+	(descr "TI AN043 / SWRA117D 2.4 GHz inverted-F PCB antenna, open-end leg L1 1.94 mm (AN043: 3.94); short pad 2 as a 0.6 / 0.3 mm round pad (0.15 mm ring)")
 	(tags "PCB antenna")
 	(property "Reference" "REF**"
 		(at 4.55 -6.41 0)
@@ -59,7 +59,7 @@
 	(fp_poly
 		(pts
 			(xy 2.45 -2.51) (xy 4.45 -2.51) (xy 4.45 -5.15) (xy 7.15 -5.15) (xy 7.15 -2.51) (xy 9.15 -2.51) (xy 9.15 -5.15)
-			(xy 11.85 -5.15) (xy 11.85 -0.71) (xy 11.35 -0.71) (xy 11.35 -4.65) (xy 9.65 -4.65) (xy 9.65 -2.01)
+			(xy 11.85 -5.15) (xy 11.85 -2.71) (xy 11.35 -2.71) (xy 11.35 -4.65) (xy 9.65 -4.65) (xy 9.65 -2.01)
 			(xy 6.65 -2.01) (xy 6.65 -4.65) (xy 4.95 -4.65) (xy 4.95 -2.01) (xy 1.95 -2.01) (xy 1.95 -4.65) (xy 0.25 -4.65)
 			(xy 0.25 0.25) (xy -0.25 0.25) (xy -0.25 -4.65) (xy -1.65 -4.65) (xy -1.65 0.25) (xy -2.55 0.25)
 			(xy -2.55 0.006785) (xy -2.247583 0.006785) (xy -2.237742 0.054395) (xy -2.213674 0.096797) (xy -2.175731 0.129581)
